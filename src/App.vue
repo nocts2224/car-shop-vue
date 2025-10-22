@@ -1,12 +1,14 @@
-<template>
+<script setup>
+import TaskComponent from './pages/TaskComponent.vue';
+
+</script>
+
+<!-- <template>
 <NavBar />
 
 <router-view />
 </template>
 
-<script setup>
-import NavBar from './components/NavBar.vue';
-</script>
 <style>
 /* Ensure #app takes the full height of the viewport */
 #app {
@@ -16,4 +18,9 @@ import NavBar from './components/NavBar.vue';
   justify-content: center; /* Horizontally center */
   align-items: center; /* Vertically center */
 }
-</style>
+</style> -->
+<template>
+  <div>
+     <TaskComponent />
+  </div>
+</template>
