@@ -2,61 +2,65 @@
   <div class="min-vh-100 d-flex justify-content-center align-items-center bg-light">
     <div class="card shadow-lg border-0 w-100" style="max-width: 700px;">
       <div class="card-body p-5">
-        <h1 class="text-center mb-4 text-primary fw-bold">Task Manager</h1>
+        <h1 class="text-center mb-4 text-black fw-bold">Car Manager</h1>
 
-        <!-- Add / Edit Task Form -->
-        <form @submit.prevent="saveTask" class="d-flex gap-2 mb-4">
+        <!-- Add / Edit Car Form -->
+        <form @submit.prevent="saveCar" class="d-flex gap-2 mb-4">
           <input
             type="text"
-            v-model="taskInput"
+            v-model="carInput"
             class="form-control form-control-lg"
-            placeholder="Enter a new task..."
+            placeholder="Enter a new Car..."
           />
           <button
             type="submit"
             class="btn btn-lg px-4"
-            :class="editIndex !== null ? 'btn-warning' : 'btn-primary'"
+            :class="editIndex !== null
+              ? 'btn-warning'
+              : 'bg-black text-white border border-black'"
+            onmouseover="this.classList.remove('bg-black','text-white'); this.classList.add('bg-white','text-black');"
+            onmouseout="this.classList.remove('bg-white','text-black'); this.classList.add('bg-black','text-white');"
           >
             {{ editIndex !== null ? 'Update' : 'Add' }}
           </button>
         </form>
 
-        <!-- Task List -->
-        <div v-if="tasks.length" class="list-group">
+        <!-- Car List -->
+        <div v-if="cars.length" class="list-group">
           <div
-            v-for="(task, index) in tasks"
-            :key="task.id"
+            v-for="(car, index) in cars"
+            :key="car.id"
             class="list-group-item d-flex justify-content-between align-items-center"
           >
             <!-- Checkbox + Label -->
             <div class="form-check d-flex align-items-center">
               <input
                 type="checkbox"
-                v-model="task.completed"
+                v-model="car.completed"
                 class="form-check-input me-2"
                 @change="updateLocalStorage"
               />
               <label
                 class="form-check-label fs-5"
                 :class="{
-                  'text-decoration-line-through text-muted': task.completed
+                  'text-decoration-line-through text-muted': car.completed
                 }"
               >
-                {{ task.title }}
+                {{ car.title }}
               </label>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Buttons -->
             <div class="btn-group btn-group-sm">
               <button
                 class="btn btn-outline-secondary"
-                @click="editTask(index)"
+                @click="editCar(index)"
               >
                 <i class="bi bi-pencil"></i>
               </button>
               <button
                 class="btn btn-outline-danger"
-                @click="deleteTask(index)"
+                @click="deleteCar(index)"
               >
                 <i class="bi bi-trash"></i>
               </button>
@@ -64,9 +68,8 @@
           </div>
         </div>
 
-        <!-- No Task Message -->
         <p v-else class="text-center text-muted my-4 fs-5">
-          No tasks yet. Add one above.
+          No Cars yet. Add one above.
         </p>
       </div>
     </div>
@@ -76,59 +79,59 @@
 <script setup>
 import { ref, onMounted, watch } from "vue";
 
-const taskInput = ref("");
-const tasks = ref([]);
+const carInput = ref("");
+const cars = ref([]);
 const editIndex = ref(null);
 
-// Load tasks from localStorage on mount
+// load cars
 onMounted(() => {
-  const stored = JSON.parse(localStorage.getItem("tasks")) || [];
-  tasks.value = stored;
+  const stored = JSON.parse(localStorage.getItem("cars")) || [];
+  cars.value = stored;
 });
 
-// Watch for task changes and auto-save
+// watch for changes
 watch(
-  tasks,
+  cars,
   (newVal) => {
-    localStorage.setItem("tasks", JSON.stringify(newVal));
+    localStorage.setItem("cars", JSON.stringify(newVal));
   },
   { deep: true }
 );
 
-// Add or update a task
-const saveTask = () => {
-  const trimmed = taskInput.value.trim();
+// add or update
+const saveCar = () => {
+  const trimmed = carInput.value.trim();
   if (!trimmed) return;
 
   if (editIndex.value !== null) {
-    tasks.value[editIndex.value].title = trimmed;
+    cars.value[editIndex.value].title = trimmed;
     editIndex.value = null;
   } else {
-    tasks.value.push({
+    cars.value.push({
       id: Date.now(),
       title: trimmed,
       completed: false,
     });
   }
 
-  taskInput.value = "";
+  carInput.value = "";
 };
 
-// Edit task
-const editTask = (index) => {
-  taskInput.value = tasks.value[index].title;
+// editing
+const editCar = (index) => {
+  carInput.value = cars.value[index].title;
   editIndex.value = index;
 };
 
-// Delete task
-const deleteTask = (index) => {
-  if (confirm("Delete this task?")) {
-    tasks.value.splice(index, 1);
+// deleting
+const deleteCar = (index) => {
+  if (confirm("Delete this car?")) {
+    cars.value.splice(index, 1);
   }
 };
 
-// Manually update localStorage (for checkbox)
+// update local storage
 const updateLocalStorage = () => {
-  localStorage.setItem("tasks", JSON.stringify(tasks.value));
+  localStorage.setItem("cars", JSON.stringify(cars.value));
 };
 </script>

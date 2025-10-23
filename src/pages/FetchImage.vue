@@ -13,7 +13,7 @@
           type="number"
           required
         />
-        <button class="btn btn-success mt-4">Fetch Car Image</button>
+        <button class="btn btn-dark mt-4">Fetch Car Image</button>
       </form>
 
       <div v-if="loading">Loading Car Image....</div>

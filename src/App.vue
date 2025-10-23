@@ -1,12 +1,12 @@
 <script setup>
-import TaskComponent from './pages/TaskComponent.vue';
+import NavBar from './components/NavBar.vue';
 
 </script>
 
-<!-- <template>
+<template>
 <NavBar />
 
-<router-view />
+<!-- <router-view /> -->
 </template>
 
 <style>
@@ -18,9 +18,4 @@ import TaskComponent from './pages/TaskComponent.vue';
   justify-content: center; /* Horizontally center */
   align-items: center; /* Vertically center */
 }
-</style> -->
-<template>
-  <div>
-     <TaskComponent />
-  </div>
-</template>
+</style>
